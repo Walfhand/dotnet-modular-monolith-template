@@ -22,6 +22,7 @@ public static class ProblemDetailsConfig
                 context.ProblemDetails.Extensions.TryAdd("traceId", activity?.Id);
             };
         });
+        services.AddExceptionHandler<HttpConcurrencyExceptionHandler>();
         return services;
     }
 }

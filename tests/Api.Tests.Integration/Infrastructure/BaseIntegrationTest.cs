@@ -1,4 +1,5 @@
 using Api.Infrastructure.Persistence;
+using Bogus;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace Api.Tests.Integration.Infrastructure;
@@ -7,6 +8,7 @@ namespace Api.Tests.Integration.Infrastructure;
 public abstract class BaseIntegrationTest(IntegrationTestFixture fixture) : IAsyncLifetime
 {
     protected IntegrationTestFixture Fixture { get; } = fixture;
+    protected Faker Fake { get; } = new() { Random = new Randomizer(42) };
 
 
     public Task InitializeAsync()

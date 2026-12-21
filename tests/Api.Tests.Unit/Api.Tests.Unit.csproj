@@ -8,6 +8,8 @@
     </PropertyGroup>
 
     <ItemGroup>
+        <PackageReference Include="Bogus" Version="35.6.5" />
+        <PackageReference Include="FluentAssertions" Version="8.11.0" />
         <PackageReference Include="coverlet.collector" Version="10.1.1">
           <PrivateAssets>all</PrivateAssets>
           <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
@@ -23,6 +25,8 @@
 
     <ItemGroup>
         <Using Include="Xunit"/>
+        <Using Include="FluentAssertions" />
+        <EmbeddedResource Include="../../src/Api/Modules/**/*.cs" LogicalName="%(Identity)" />
     </ItemGroup>
 
     <ItemGroup>

@@ -10,8 +10,13 @@
 
     <ItemGroup>
         <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="11.0.0" />
-        <PackageReference Include="WolverineFx.Http" Version="6.65.1" />
+        <PackageReference Include="Microsoft.Bcl.Cryptography" Version="11.0.1" />
+        <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="11.0.0" PrivateAssets="all" />
+        <PackageReference Include="Walfhand.QuickApi" Version="3.0.0" />
         <PackageReference Include="WolverineFx.RuntimeCompilation" Version="6.65.1" />
+        <!-- EF design tools and Wolverine's runtime compiler load Roslyn in the same process. -->
+        <PackageReference Include="Microsoft.CodeAnalysis" Version="5.9.0" />
+        <PackageReference Include="Microsoft.CodeAnalysis.Scripting" Version="5.9.0" />
         <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="11.0.0" />
     </ItemGroup>
 
@@ -26,8 +31,11 @@
     </ItemGroup>
 
     <ItemGroup>
+      <InternalsVisibleTo Include="Api.Tests.Unit" />
+    </ItemGroup>
+
+    <ItemGroup>
       <Folder Include="Infrastructure\Persistence\Migrations\" />
-      <Folder Include="Modules\Sales\" />
     </ItemGroup>
 
 </Project>

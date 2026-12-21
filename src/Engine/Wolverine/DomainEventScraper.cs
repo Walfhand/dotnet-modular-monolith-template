@@ -7,7 +7,7 @@ using Wolverine.Runtime;
 namespace Engine.Wolverine;
 
 public sealed class DomainEventScraper(
-    IEventMapper eventMapper,
+    IEnumerable<IEventMapper> eventMappers,
     IEnumerable<ITransactionalDomainEventHandler> handlers) : IDomainEventScraper
 {
     private readonly ILookup<Type, ITransactionalDomainEventHandler> _handlers = handlers.ToLookup(x => x.EventType);
@@ -25,7 +25,8 @@ public sealed class DomainEventScraper(
 
             foreach (var domainEvent in events)
             {
-                var integrationEvent = eventMapper.MapToIntegrationEvent(domainEvent);
+                var integrationEvent = eventMappers.Select(mapper => mapper.MapToIntegrationEvent(domainEvent))
+                    .SingleOrDefault(mapped => mapped is not null);
                 if (integrationEvent is not null)
                 {
                     await bus.PublishAsync(integrationEvent);

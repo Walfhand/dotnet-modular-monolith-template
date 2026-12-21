@@ -1,4 +1,3 @@
-using Api.Configuration.Integrations;
 using DomainEssentials.Core.Events;
 using DomainEssentials.Core.Implementations;
 using DomainEssentials.Core.Keys;
@@ -35,7 +34,6 @@ public sealed class TransactionalDomainEventsTests
             .ConfigureServices(services =>
             {
                 services.AddCustomDbContext<ProbeDbContext>();
-                services.AddSingleton<IEventMapper, EventMapper>();
                 services.AddSingleton(delivered);
             });
         builder.UseCustomWolverine(settings, typeof(TransactionalDomainEventsTests).Assembly);

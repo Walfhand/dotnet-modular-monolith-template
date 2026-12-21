@@ -1,0 +1,8 @@
+{
+  "stryker-config": {
+    "project": "Api.csproj",
+    "mutate": ["Modules/**/Domain/**/*.cs", "!Modules/**/Domain/**/*Outcomes.cs"],
+    "reporters": ["progress", "html", "json"],
+    "thresholds": { "high": 85, "low": 70, "break": 0 }
+  }
+}

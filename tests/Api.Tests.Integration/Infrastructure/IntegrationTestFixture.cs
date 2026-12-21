@@ -45,7 +45,7 @@ public sealed class IntegrationTestFixture : IAsyncLifetime
         _respawner = await Respawner.CreateAsync(connection, new RespawnerOptions
         {
             DbAdapter = DbAdapter.Postgres,
-            SchemasToInclude = ["dbo", "wolverine"],
+            SchemasToInclude = ["dbo", "wolverine", "sales"],
             TablesToIgnore = ["__EFMigrationsHistory"]
         });
     }

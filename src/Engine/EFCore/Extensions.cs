@@ -16,6 +16,8 @@ public static class Extensions
         AppContext.SetSwitch("Npgsql.EnableLegacyTimestampBehavior", true);
 
         services.AddValidateOptions<Postgres>();
+        services.AddHttpContextAccessor();
+        services.AddSingleton<IfMatchConcurrencyInterceptor>();
 
         services.AddDbContextWithWolverineIntegration<TContext>((sp, options) =>
         {
@@ -23,7 +25,8 @@ public static class Extensions
 
             options.UseNpgsql(postgresOptions.ConnexionString,
                     dbOptions => dbOptions.MigrationsAssembly(typeof(TContext).Assembly.GetName().Name))
-                .UseSnakeCaseNamingConvention();
+                .UseSnakeCaseNamingConvention()
+                .AddInterceptors(sp.GetRequiredService<IfMatchConcurrencyInterceptor>());
         });
 
         return services;

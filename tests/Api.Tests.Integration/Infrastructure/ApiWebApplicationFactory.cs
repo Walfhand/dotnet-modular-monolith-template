@@ -2,7 +2,6 @@ using System.Collections.ObjectModel;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.Extensions.Configuration;
-using Microsoft.VisualStudio.TestPlatform.TestHost;
 
 namespace Api.Tests.Integration.Infrastructure;
 
